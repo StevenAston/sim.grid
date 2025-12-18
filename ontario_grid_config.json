@@ -1,0 +1,107 @@
+{
+	"grid_settings": {
+		"base_mva": 1000.0,
+		"grid_name": "Ontario_500kV_Equivalent"
+	},
+	"buses": [
+		{
+			"id": 0,
+			"name": "Bruce_Node",
+			"vn_kv": 500,
+			"zone": "Bruce_West"
+		},
+		{
+			"id": 1,
+			"name": "Windsor_Node",
+			"vn_kv": 500,
+			"zone": "Windsor_South"
+		},
+		{
+			"id": 2,
+			"name": "GTA_Node",
+			"vn_kv": 500,
+			"zone": "Toronto_Central"
+		},
+		{
+			"id": 3,
+			"name": "Niagara_Node",
+			"vn_kv": 500,
+			"zone": "Toronto_Central"
+		}
+	],
+	"lines": [
+		{
+			"from_bus": 0,
+			"to_bus": 2,
+			"length_km": 180,
+			"name": "Bruce-to-GTA (The Big Wire)",
+			"code": "HydroOne_500kV_Corridor_x2"
+		},
+		{
+			"from_bus": 1,
+			"to_bus": 2,
+			"length_km": 350,
+			"name": "Windsor-to-GTA",
+			"code": "HydroOne_500kV_Corridor_x2"
+		},
+		{
+			"from_bus": 3,
+			"to_bus": 2,
+			"length_km": 100,
+			"name": "Niagara-to-GTA",
+			"code": "HydroOne_230kV_Corridor_x4"
+		}
+	],
+	"generators": [
+		{
+			"name": "Bruce_NPP",
+			"bus": 0,
+			"type": "nuclear",
+			"p_mw": 6400
+		},
+		{
+			"name": "Bruce_Wind_Farm",
+			"bus": 0,
+			"type": "wind",
+			"capacity_mw": 2500,
+			"hub_height_m": 80
+		},
+		{
+			"name": "Windsor_Solar",
+			"bus": 1,
+			"type": "solar",
+			"capacity_mw": 1000
+		},
+		{
+			"name": "Niagara_Hydro",
+			"bus": 3,
+			"type": "hydro",
+			"p_mw": 2000
+		},
+		{
+			"name": "Darlington_Pickering",
+			"bus": 2,
+			"type": "nuclear",
+			"p_mw": 5000
+		},
+		{
+			"name": "GTA_Gas_Peakers",
+			"bus": 2,
+			"type": "nuclear",
+			"p_mw": 6000,
+			"note": "Modeled as steady generation for now to prevent blackout"
+		}
+	],
+	"loads": [
+		{
+			"name": "GTA_Consumption",
+			"bus": 2,
+			"base_mw": 14000
+		},
+		{
+			"name": "Industrial_West_Load",
+			"bus": 1,
+			"base_mw": 3000
+		}
+	]
+}

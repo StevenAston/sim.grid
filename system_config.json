@@ -1,0 +1,38 @@
+{
+    "grid_settings": {
+        "grid_voltage_kv": 20.0,
+        "grid_name": "Hydro_One_Feeder"
+    },
+    "transformer": {
+        "name": "Main_Stepdown",
+        "mva_capacity": 1.0,
+        "hv_kv": 20.0,
+        "lv_kv": 0.48,
+        "impedance_percent": 5.0
+    },
+    "assets": [
+        {
+            "type": "load",
+            "name": "Factory_Base_Load",
+            "p_mw": 0.2
+        },
+        {
+            "type": "solar",
+            "name": "Rooftop_Array_1",
+            "capacity_mw": 0.5,
+            "efficiency_temp_coeff": 0.004
+        },
+        {
+            "type": "wind",
+            "name": "Small_Turbine",
+            "capacity_mw": 0.1,
+            "hub_height_m": 30.0
+        },
+        {
+            "type": "storage",
+            "name": "LiIon_Rack",
+            "capacity_mwh": 1.0,
+            "max_p_mw": 0.25
+        }
+    ]
+}
